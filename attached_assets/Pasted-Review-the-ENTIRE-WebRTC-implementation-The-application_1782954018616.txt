@@ -1,0 +1,184 @@
+Review the ENTIRE WebRTC implementation.
+
+The application currently has two critical bugs.
+
+BUG 1
+
+The Host can see the camera preview.
+
+The Viewer joins successfully.
+
+Viewer count updates.
+
+Chat works.
+
+Socket.IO connects.
+
+However the Viewer only sees a black screen.
+
+Find the root cause.
+
+Verify:
+
+- Host creates mediasoup Producer.
+- Producer is actually producing a video track.
+- Producer ID is sent to every Viewer.
+- Viewer receives producer notification.
+- Viewer creates Receive Transport.
+- Viewer creates Consumer.
+- Consumer resumes.
+- Consumer track is added to MediaStream.
+- MediaStream is attached to HTMLVideoElement.
+- video.play() succeeds.
+- autoplay
+- playsInline
+- mobile compatibility.
+- ICE connection.
+- DTLS connection.
+- WebRTC transport.
+
+Do not stop until a Viewer immediately sees the Host video after joining.
+
+-----------------------------------
+
+BUG 2
+
+Front / Back camera switching is incorrect.
+
+Current behaviour:
+
+Front camera switches for one second.
+
+Then returns to previous camera.
+
+Fix this.
+
+Requirements:
+
+Use
+
+navigator.mediaDevices.enumerateDevices()
+
+Find every available camera.
+
+Allow switching between every camera.
+
+Do NOT mirror.
+
+Do NOT recreate producer.
+
+Do NOT reconnect mediasoup.
+
+Do NOT recreate transports.
+
+Only replace video track using
+
+producer.replaceTrack()
+
+After replacing:
+
+Stop previous track.
+
+Update local preview.
+
+Viewers should immediately receive the new camera.
+
+The livestream must continue without interruption.
+
+-----------------------------------
+
+MOBILE
+
+The controls overflow.
+
+Create a horizontally scrollable toolbar.
+
+Buttons:
+
+Mic
+
+Video
+
+Front
+
+Back
+
+Fullscreen
+
+Record
+
+Share
+
+End Live
+
+Requirements:
+
+display:flex
+
+overflow-x:auto
+
+scroll-snap-type:x proximity
+
+white-space:nowrap
+
+Hide scrollbar.
+
+Touch scrolling.
+
+No wrapping.
+
+-----------------------------------
+
+DEBUGGING
+
+Add detailed console logging for:
+
+Producer created
+
+Producer replaced
+
+Producer closed
+
+Consumer created
+
+Consumer resumed
+
+Consumer closed
+
+ICE connected
+
+ICE failed
+
+DTLS connected
+
+Socket connected
+
+Socket disconnected
+
+MediaStream received
+
+Track attached
+
+video.play()
+
+Camera switched
+
+-----------------------------------
+
+FINAL
+
+Run the application.
+
+Join as Host.
+
+Join as Viewer.
+
+Verify Viewer sees Host.
+
+Switch cameras several times.
+
+Verify Viewer immediately sees the new camera.
+
+Do not stop until these tests pass.
+
+If a test fails, continue debugging automatically until it succeeds.

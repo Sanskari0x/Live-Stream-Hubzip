@@ -1,0 +1,132 @@
+Review the existing project and fix the following issues.
+
+Do NOT create a new project.
+
+Do NOT change the project architecture.
+
+Keep the existing UI.
+
+Fix only the implementation.
+
+==================================================
+PRIORITY 1 - VIEWER SEES BLACK SCREEN
+==================================================
+
+The Host video is working.
+
+The Viewer joins successfully but only sees a black screen instead of the Host stream.
+
+Find and fix the root cause.
+
+Verify:
+
+- Socket.IO signaling
+- mediasoup Producer creation
+- mediasoup Consumer creation
+- Producer IDs sent to viewers
+- Consumer resumes correctly
+- ICE connection
+- DTLS connection
+- WebRTC transports
+- Viewer receives MediaStream
+- Attach MediaStream to video element
+- video.play() executes successfully
+- autoplay
+- playsInline
+- muted settings
+- mobile browser compatibility
+- new viewers automatically receive existing producer
+
+Fix every issue until a Viewer immediately sees the Host video after joining.
+
+==================================================
+PRIORITY 2 - CAMERA SWITCHING
+==================================================
+
+The Front/Back buttons currently only flip for one second and immediately return to the previous camera.
+
+This is incorrect.
+
+Fix camera switching.
+
+Requirements:
+
+Actually switch between
+
+Front Camera
+
+Back Camera
+
+Do NOT mirror the same camera.
+
+Do NOT briefly flip then revert.
+
+Use:
+
+navigator.mediaDevices.enumerateDevices()
+
+Find the correct camera.
+
+Replace the current video track using
+
+replaceTrack()
+
+Do NOT restart the livestream.
+
+Do NOT disconnect viewers.
+
+Do NOT recreate transports.
+
+Keep microphone connected.
+
+Viewers should immediately receive the new camera.
+
+==================================================
+PRIORITY 3 - MOBILE CONTROL BAR
+==================================================
+
+The controls currently overflow on mobile.
+
+Make the controls horizontally scrollable.
+
+Buttons include:
+
+End Live
+
+Record
+
+Share
+
+Mic
+
+Camera
+
+Front
+
+Back
+
+Fullscreen
+
+Requirements:
+
+Single horizontal row
+
+overflow-x:auto
+
+white-space:nowrap
+
+Hide scrollbar
+
+Touch scrolling
+
+Responsive
+
+Never wrap to multiple lines
+
+Buttons remain accessible on all mobile devices.
+
+==================================================
+PRIORITY 4 - VIEWER ROLE
+==================================================
+
+Only Host publishes

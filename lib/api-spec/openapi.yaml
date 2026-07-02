@@ -1,0 +1,255 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: LiveStream API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: rooms
+    description: Live streaming room operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /rooms:
+    post:
+      operationId: createRoom
+      tags: [rooms]
+      summary: Create a new live room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoomInput"
+      responses:
+        "201":
+          description: Room created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+        "400":
+          description: Bad request
+
+  /rooms/{roomId}:
+    get:
+      operationId: getRoom
+      tags: [rooms]
+      summary: Get room info
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Room info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+        "404":
+          description: Room not found
+
+    delete:
+      operationId: endRoom
+      tags: [rooms]
+      summary: End the live stream (host only)
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Room ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "404":
+          description: Room not found
+
+  /rooms/{roomId}/viewers:
+    get:
+      operationId: getViewerCount
+      tags: [rooms]
+      summary: Get viewer count for a room
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Viewer count
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ViewerCount"
+        "404":
+          description: Room not found
+
+  /rooms/{roomId}/join:
+    post:
+      operationId: joinRoom
+      tags: [rooms]
+      summary: Join a room as viewer
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinInput"
+      responses:
+        "200":
+          description: Joined room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JoinResponse"
+        "400":
+          description: Room full or invalid
+        "404":
+          description: Room not found
+
+  /rooms/active:
+    get:
+      operationId: listActiveRooms
+      tags: [rooms]
+      summary: List all active rooms
+      responses:
+        "200":
+          description: Active rooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Room"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Room:
+      type: object
+      properties:
+        id:
+          type: string
+        hostName:
+          type: string
+        title:
+          type: string
+        viewerCount:
+          type: integer
+        maxViewers:
+          type: integer
+        isLive:
+          type: boolean
+        createdAt:
+          type: string
+        shareUrl:
+          type: string
+        hostSecret:
+          type: string
+          description: One-time secret returned only on room creation. Never included in GET responses.
+      required:
+        - id
+        - hostName
+        - title
+        - viewerCount
+        - maxViewers
+        - isLive
+        - createdAt
+        - shareUrl
+
+    RoomInput:
+      type: object
+      properties:
+        hostName:
+          type: string
+        title:
+          type: string
+      required:
+        - hostName
+        - title
+
+    JoinInput:
+      type: object
+      properties:
+        username:
+          type: string
+      required:
+        - username
+
+    JoinResponse:
+      type: object
+      properties:
+        roomId:
+          type: string
+        username:
+          type: string
+        peerId:
+          type: string
+        routerRtpCapabilities:
+          type: object
+          additionalProperties: true
+      required:
+        - roomId
+        - username
+        - peerId
+        - routerRtpCapabilities
+
+    ViewerCount:
+      type: object
+      properties:
+        roomId:
+          type: string
+        count:
+          type: integer
+      required:
+        - roomId
+        - count
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success

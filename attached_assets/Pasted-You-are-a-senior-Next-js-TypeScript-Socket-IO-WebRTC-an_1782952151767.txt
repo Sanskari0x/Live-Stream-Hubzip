@@ -1,0 +1,350 @@
+You are a senior Next.js, TypeScript, Socket.IO, WebRTC, and mediasoup engineer.
+
+Review the ENTIRE project before making changes.
+
+Do not generate a new project.
+
+Do not replace the architecture.
+
+Keep the existing UI and project structure.
+
+Your job is to make the existing application fully functional.
+
+========================
+PRIMARY GOAL
+========================
+
+Fix every bug until the application is production-ready.
+
+Do not stop after finding errors.
+
+Continue fixing until the application works correctly.
+
+========================
+PROJECT REQUIREMENTS
+========================
+
+The application is a one-to-many live streaming platform.
+
+One Host only.
+
+Maximum 40 viewers.
+
+Host broadcasts:
+- Camera
+- Microphone
+
+Viewers:
+- Watch live video
+- Join voice chat
+- Text chat
+- Cannot publish video
+- Cannot start livestream
+- Can record locally
+- Can save recording to device
+
+No cloud storage.
+
+No server recording.
+
+========================
+VERIFY EVERYTHING
+========================
+
+Review every file.
+
+Review every import.
+
+Review every dependency.
+
+Review every API.
+
+Review every Socket.IO event.
+
+Review every mediasoup transport.
+
+Review every producer.
+
+Review every consumer.
+
+Review every React hook.
+
+Review every page.
+
+Review every component.
+
+Review every TypeScript type.
+
+Review every environment variable.
+
+Review every deployment configuration.
+
+========================
+FIX SOCKET.IO
+========================
+
+Verify:
+
+Socket server starts.
+
+Socket client connects.
+
+Reconnect works.
+
+Room join works.
+
+Room leave works.
+
+Viewer count updates.
+
+Chat works.
+
+Disconnect cleanup works.
+
+========================
+FIX MEDIASOUP
+========================
+
+Verify:
+
+Worker starts.
+
+Router starts.
+
+WebRtcTransport creation.
+
+Producer creation.
+
+Consumer creation.
+
+ICE connection.
+
+DTLS connection.
+
+Transport connection.
+
+Producer cleanup.
+
+Consumer cleanup.
+
+========================
+FIX LIVE STREAM
+========================
+
+Host can:
+
+Start Live
+
+End Live
+
+Enable camera
+
+Disable camera
+
+Enable microphone
+
+Disable microphone
+
+Switch front/back camera while live
+
+View viewer count
+
+Share stream link
+
+Viewers can:
+
+Join using shared URL
+
+Immediately receive Host video
+
+Hear Host
+
+Join voice chat
+
+Leave voice chat
+
+Chat
+
+Fullscreen
+
+Record locally
+
+Download recording
+
+Viewers MUST NEVER:
+
+Publish video
+
+Enable camera
+
+Become Host
+
+========================
+STREAM QUALITY
+========================
+
+720p
+
+1080p
+
+30 FPS
+
+Adaptive bitrate
+
+Low latency
+
+========================
+FIX CAMERA SWITCHING
+========================
+
+Host can switch front/back camera without stopping livestream.
+
+Use replaceTrack().
+
+Keep voice connected.
+
+Viewers should immediately see the new camera.
+
+========================
+FIX RECORDING
+========================
+
+MediaRecorder API.
+
+Record Host stream only.
+
+Save locally.
+
+Never upload recording.
+
+========================
+FIX SHARE
+========================
+
+Generate
+
+https://domain/live/{roomId}
+
+Copy Link
+
+Web Share API
+
+WhatsApp share
+
+Telegram share
+
+========================
+FIX ERRORS
+========================
+
+Fix:
+
+TypeScript errors
+
+Runtime errors
+
+React errors
+
+Hydration errors
+
+Socket errors
+
+WebRTC errors
+
+mediasoup errors
+
+Memory leaks
+
+Unhandled promises
+
+Null references
+
+Race conditions
+
+========================
+SECURITY
+========================
+
+Only one Host.
+
+Reject additional video producers.
+
+Validate room IDs.
+
+Maximum 40 viewers.
+
+Sanitize chat.
+
+Rate limit chat.
+
+Prevent invalid socket events.
+
+========================
+PERFORMANCE
+========================
+
+Lazy loading.
+
+Cleanup listeners.
+
+Cleanup transports.
+
+Cleanup streams.
+
+Cleanup media tracks.
+
+Optimize React rendering.
+
+========================
+TEST EVERYTHING
+========================
+
+Test Host.
+
+Test Viewer.
+
+Test Chat.
+
+Test Voice.
+
+Test Camera switching.
+
+Test Share Link.
+
+Test Reconnection.
+
+Test Stream End.
+
+Test Room Cleanup.
+
+========================
+FINAL REQUIREMENT
+========================
+
+Do NOT stop after reporting issues.
+
+Automatically fix every issue.
+
+Rebuild.
+
+Run type checking.
+
+Run lint.
+
+Run the application.
+
+Verify Host can stream.
+
+Verify Viewer receives stream.
+
+Verify voice chat works.
+
+Verify camera switching works.
+
+Verify local recording works.
+
+Verify no build errors remain.
+
+Repeat this process until the application is fully functional and production-ready.
+
+If deployment fails, diagnose the cause, fix it, redeploy, and verify the deployed application works before stopping.

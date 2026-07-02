@@ -1,0 +1,205 @@
+Build a production-ready live streaming web application using Next.js 15 (App Router), TypeScript, Tailwind CSS, Node.js, Socket.IO, WebRTC, and self-hosted mediasoup.
+
+APP PURPOSE
+
+Create a one-to-many live streaming platform.
+
+There is only ONE Host.
+
+The Host broadcasts their camera and microphone.
+
+Everyone else joins as Viewers.
+
+Viewers CANNOT turn on their camera.
+
+Viewers CANNOT broadcast video.
+
+Viewers only watch the Host's live video.
+
+Viewers CAN join the voice chat (push-to-talk or microphone) while watching.
+
+Maximum viewers: 40.
+
+FEATURES
+
+Host
+- Start Live
+- End Live
+- Turn Camera On/Off
+- Turn Microphone On/Off
+- Switch front/back camera
+- See viewer count
+- Mute/remove viewers from voice chat
+- Pin chat messages
+
+Viewers
+- Join using shared live link
+- Watch Host video in HD (720p/1080p)
+- Join voice call
+- Text chat
+- Emoji reactions
+- Fullscreen mode
+- Record Host's stream locally using MediaRecorder
+- Save recording directly to device
+- Leave stream anytime
+
+SHARING
+
+When Host starts a stream:
+
+Generate
+
+https://domain.com/live/{roomId}
+
+Host can
+
+- Copy Link
+- Share via WhatsApp
+- Telegram
+- SMS
+- Email
+- QR Code
+
+Anyone opening the link joins automatically.
+
+LIVE VIDEO
+
+Only Host sends video.
+
+Only one video stream exists.
+
+Viewers receive video only.
+
+VOICE CHAT
+
+Viewers can speak.
+
+Host hears viewers.
+
+Viewers hear Host.
+
+Host can mute any viewer.
+
+TEXT CHAT
+
+Real-time Socket.IO chat.
+
+Show username and timestamp.
+
+Emoji support.
+
+Auto-scroll.
+
+STREAM QUALITY
+
+HD 720p
+
+Full HD 1080p
+
+30 FPS
+
+Adaptive bitrate
+
+Low latency
+
+RECORDING
+
+No cloud storage.
+
+No server recording.
+
+Only viewers can record locally.
+
+Save directly to Downloads/Gallery.
+
+TECH STACK
+
+Next.js 15
+
+TypeScript
+
+Tailwind CSS
+
+Socket.IO
+
+WebRTC
+
+mediasoup SFU
+
+Node.js
+
+Express
+
+UI
+
+Modern UI similar to Instagram Live.
+
+Dark mode.
+
+Responsive.
+
+Beautiful animations.
+
+Pages
+
+/
+
+Go Live
+
+/live/[roomId]
+
+Settings
+
+Components
+
+VideoPlayer
+
+VoiceControls
+
+ChatPanel
+
+ViewerList
+
+HostControls
+
+ShareDialog
+
+RecordButton
+
+ConnectionStatus
+
+API
+
+Create Room
+
+Join Room
+
+End Room
+
+Get Viewer Count
+
+Server
+
+Socket.IO Signaling
+
+mediasoup Worker
+
+Room Manager
+
+Voice Transport
+
+Video Producer
+
+Video Consumer
+
+Security
+
+Maximum 40 viewers.
+
+Validate room IDs.
+
+Rate limit chat.
+
+Sanitize messages.
+
+Prevent invalid socket

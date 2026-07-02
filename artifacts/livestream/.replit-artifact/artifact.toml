@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "LiveStream"
+version = "1.0.0"
+id = "artifacts/livestream"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24139
+
+[services.development]
+run = "pnpm --filter @workspace/livestream run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/livestream", "run", "build" ]
+publicDir = "artifacts/livestream/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24139"
+BASE_PATH = "/"
